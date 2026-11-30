@@ -119,38 +119,20 @@
 \textbf{快手} \hfill 2025.09 -- 2026.04 \titlebreak
 后端开发实习生\quad 快手 - 主栈开发部
 \begin{itemize}[nosep, topsep=\intraProjectListTopSep]
-  \item \textbf{AI 智能素材标注与视频包装WorkFlow建设}
-  \begin{itemize}[nosep]
-    \item \textbf{AI 特征库建设}：负责素材智能标注链路设计与研发，对接LLM获取视频特征；基于 \textbf{Elasticsearch} 搭建正排索引支撑毫秒级检索，并同步落盘至 DB，打通 AI 特征上下游流转。
-    \item \textbf{自动化视频包装}：扩展并开发现有 AI WorkFlow系统，搭建以 AI 为核心的视频包装任务流；支持用户输入视频与风格配置后，自动检索 ES 素材特征并渲染生成 AI 视频效果，提升内容创作效率。
-  \end{itemize}
-  \item \textbf{千万级用户数据中心架构设计与优化}
-  \begin{itemize}[nosep]
-    \item \textbf{海量数据存储与同步}：针对 \textbf{5000 万}级用户底表，设计并落地 \textbf{MySQL 分表}方案；搭建定时流转任务，实现 Hive 到业务 DB 的高效增量同步，支撑下游高并发调用。
-    \item \textbf{数据库性能调优}：使用新用户空数据过滤机制，拦截大量无效穿透查询，降低 DB 集群压力，保障数据中心高可用，并通过定时任务流转每日数据，减少DB成本。
-  \end{itemize}
-  \item \textbf{商业化 DSP 广告归因系统对接以及广告弹窗开发}
-  \begin{itemize}[nosep]
-    \item \textbf{多维归因链路升级}：对接多家外部广告服务商（如巨量引擎），实现投放报表自动化拉取与转化数据回传；扩充下发维度与字段，提升多维归因覆盖率与准确性。
-    \item \textbf{广告弹窗开发}：参与商业化广告弹窗能力建设，完成弹窗策略下发、展示频控与曝光/点击回调链路对接，支撑广告位灵活配置与投放效果回收。
-    \item \textbf{线上故障排查}：处理巨量引擎报表跨年拉取异常，定位并修复日期格式解析偏差，保障商业化结算数据准确性。
-  \end{itemize}
-  \item \textbf{搜索链路热词挖掘与线上稳定性治理}
-  \begin{itemize}[nosep]
-    \item \textbf{热搜词推荐与缓存加速}：搭建热搜词统计全链路，解析线上搜索日志并结合离线计算统计高频热词；引入空结果过滤，打通 Hive 至后端同步，并构建 \textbf{Local Cache} 实现极速查询。
-    \item \textbf{慢查询排查与优化}：负责 Error 日志监控与链路追踪；针对慢查询 SQL 分析执行计划并建立联合索引，提升系统吞吐量。
-  \end{itemize}
+  \item \textbf{数据存储与同步}：针对 \textbf{5000 万}级用户底表设计 \textbf{MySQL 分表}方案；搭建 Hive 到业务库的定时增量同步，保证数据准确、失败可重跑；增加空数据过滤拦截无效查询，降低数据库压力。
+  \item \textbf{检索与数据链路开发}：对接大模型提取视频特征，基于 \textbf{Elasticsearch} 建立索引实现毫秒级检索并同步落库；对接外部数据服务商完成报表拉取与转化数据回传，保证数据完整与口径一致。
+  \item \textbf{性能优化与稳定性治理}：监控错误日志与调用链路，分析慢查询并建立联合索引提升吞吐；建设本地缓存加速热点查询；排查并修复报表跨年拉取异常，保障下游结算数据准确。
 \end{itemize}
 
 \projectsep
 
 \textbf{百度智能云平台} \hfill 2025.06 -- 2025.08 \titlebreak
 后端实习生\quad 百度智能云 - 通用数据部\\[0.2em]
-参与BMR大数据平台研发：BMR 基于 Spark / Hadoop 生态提供托管集群能力；\textbf{bmr-monitor} 负责状态监控与异常告警，\textbf{bmr-agent} 负责组件指标采集。
+参与大数据平台研发：基于 Spark / Hadoop 生态提供托管集群能力；负责集群监控告警与组件指标采集模块开发。
 \begin{itemize}[nosep, topsep=\intraProjectListTopSep]
-  \item \textbf{集群巡检数据采集}：实现巡检任务的周期调度与指标采集，沉淀可复用的巡检报告，支撑集群健康状态的持续观测。
-  \item \textbf{智能巡检 RAG 应用}：基于 BCM 巡检报告指标编写 Prompt，搭建 \textbf{RAG} 问答链路，将结构化巡检结果转化为可交互的智能诊断能力。
-  \item \textbf{性能压测支撑}：使用 Spark 提交 \textbf{TPC-DS} 标准基准任务，协助完成组件与集群数据处理性能评估。
+  \item \textbf{集群巡检数据采集}：设计巡检任务周期调度与指标采集，生成可复用巡检报告，支撑集群健康状态持续观测。
+  \item \textbf{智能巡检问答应用}：基于巡检报告指标构建智能问答链路，将结构化巡检结果转化为可交互的诊断辅助能力，便于快速定位异常根因。
+  \item \textbf{性能压测支撑}：使用 Spark 提交 TPC-DS 标准基准任务，协助完成集群组件数据处理性能评估，为容量规划提供参考。
 \end{itemize}
 
 %% ==================== 专业技能 ====================
